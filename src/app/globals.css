@@ -1,26 +1,98 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+  Instrument, not consumer app. Oscilloscope / audio meter, not dashboard card.
+  Colour encodes state and nothing else — there are no decorative hues here.
+*/
+@theme {
+  --color-ink: #07080a;
+  --color-panel: #0b0d10;
+  --color-panel-2: #0f1216;
+  --color-rule: #1a1e24;
+  --color-rule-bright: #2c333c;
+  --color-fg: #d4d9e0;
+  --color-dim: #79828e;
+  --color-faint: #49515b;
+
+  --color-effort: #e6a33c;
+  --color-confusion: #a98bff;
+  --color-valence: #46c9a0;
+  --color-fatigue: #ff5f56;
+  --color-attention: #4d9dff;
+  --color-neutral: #5b6470;
+  --color-alarm: #ff5f56;
+
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, "Cascadia Mono", Menlo,
+    Consolas, "Liberation Mono", monospace;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  color-scheme: dark;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-ink);
+  color: var(--color-fg);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Numeric readouts are tabular so digits stop jittering as values change. */
+.num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+:focus-visible {
+  outline: 1px solid var(--color-attention);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--color-attention) 35%, transparent);
+}
+
+/* Meter fills move continuously; they never animate in and out. */
+.meter-fill {
+  transition: width 90ms linear;
+}
+
+input,
+textarea,
+select,
+button {
+  font: inherit;
+  color: inherit;
+}
+
+/* Thin, dark scrollbars so panels read as recessed wells. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-rule-bright) transparent;
+}
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-thumb {
+  background: var(--color-rule-bright);
+  border-radius: 4px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
